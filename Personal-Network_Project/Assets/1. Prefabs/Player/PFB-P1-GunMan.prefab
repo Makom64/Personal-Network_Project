@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2868638533409432337}
   - component: {fileID: 3951578465461932006}
+  - component: {fileID: 2547537197610954101}
   - component: {fileID: -3403264593928165284}
   - component: {fileID: 1935252195417420272}
   - component: {fileID: 6422394960762446352}
@@ -69,6 +70,19 @@ MonoBehaviour:
   AutoObjectParentSync: 1
   SyncOwnerTransformWhenParented: 1
   AllowOwnerToParent: 0
+--- !u!114 &2547537197610954101
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4711595930019930060}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad7a61a56736d594384b8dd3f31e4c63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHitEffect
+  _hitEffectPrefab: {fileID: -5831193267310732198, guid: 82430a8cbe341974ca88fc0319c48f72, type: 3}
 --- !u!114 &-3403264593928165284
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -104,6 +118,11 @@ MonoBehaviour:
       MinSecondsBetweenUpdates: 0
       MaxSecondsBetweenUpdates: 0
     m_InternalValue: 0
+  Health:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 200
 --- !u!114 &6422394960762446352
 MonoBehaviour:
   m_ObjectHideFlags: 0

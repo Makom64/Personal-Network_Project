@@ -49,6 +49,7 @@ public class PlayerStats : NetworkBehaviour
     {
         if (!IsServer) return;
         Health.Value -= damage;
+        Debug.Log($"체력 감소되어 {Health.Value}");
     }
 
     private void CacheComponents()

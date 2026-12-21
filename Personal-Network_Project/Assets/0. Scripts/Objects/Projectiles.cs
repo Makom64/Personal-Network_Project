@@ -36,11 +36,7 @@ public class Projectiles : NetworkBehaviour
 
     private void OnTriggerEnter(Collider col)
     {
-        if (col.gameObject == !IsOwner)
-        {
-            Destroy(gameObject);
-            Debug.Log($"투사체 사라짐");
-        }
+        TryHit(col);
     }
 
     public void InitId(ulong shooterId)
@@ -68,7 +64,9 @@ public class Projectiles : NetworkBehaviour
 
         if (col.TryGetComponent(out PlayerStats stats))
         {
-            
+            if (stats.OwnerClientId == _shooterClientId) return;
+            stats.TakeDamage(_damage);
+            col.GetComponent<PlayerHitEffect>().PlayEffectRpc();
         }
     }
 }
