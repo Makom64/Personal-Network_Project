@@ -5,6 +5,7 @@ using UnityEngine.Rendering.VirtualTexturing;
 public class PlayerStats : NetworkBehaviour
 {
     public NetworkVariable<int> Score = new(0);
+    public NetworkVariable<int> Health = new(200);
     
     private PlayerScoreBoard _scoreboard;
 
@@ -42,6 +43,12 @@ public class PlayerStats : NetworkBehaviour
     {
         if (!IsServer) return;
         Score.Value += score;
+    }
+
+    public void TakeDamage(int damage)
+    {
+        if (!IsServer) return;
+        Health.Value -= damage;
     }
 
     private void CacheComponents()
