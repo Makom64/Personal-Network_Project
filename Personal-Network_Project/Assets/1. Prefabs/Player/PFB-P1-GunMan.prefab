@@ -82,7 +82,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad7a61a56736d594384b8dd3f31e4c63, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHitEffect
-  _hitEffectPrefab: {fileID: -5831193267310732198, guid: 82430a8cbe341974ca88fc0319c48f72, type: 3}
+  ShowTopMostFoldoutHeaderGroup: 1
+  _hitEffectPrefab: {fileID: 4448155949450266182, guid: 82430a8cbe341974ca88fc0319c48f72, type: 3}
 --- !u!114 &-3403264593928165284
 MonoBehaviour:
   m_ObjectHideFlags: 0
