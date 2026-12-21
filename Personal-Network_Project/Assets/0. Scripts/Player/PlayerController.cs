@@ -9,6 +9,7 @@ public class PlayerController : NetworkBehaviour
     [SerializeField] private Color _color;
     [SerializeField] private Renderer _renderer;
 
+    private Rigidbody _rigidbody;
     private Vector3 _moveDirection;
 
     public override void OnNetworkSpawn()
@@ -16,9 +17,14 @@ public class PlayerController : NetworkBehaviour
         InitOwnerPlayer();
     }
 
-    private void Update()
+    private void Awake()
     {
-        Move();
+        CacheComponents();
+    }
+
+    private void FixedUpdate()
+    {
+        MovePlayer();
     }
 
     public override void OnNetworkDespawn()
@@ -70,17 +76,25 @@ public class PlayerController : NetworkBehaviour
 
     private void OnMove(InputAction.CallbackContext ctx)
     {
-        _moveDirection = new Vector3(ctx.ReadValue<Vector2>().x, 0.0f, ctx.ReadValue<Vector2>().y);
+        _moveDirection = new Vector3(ctx.ReadValue<Vector2>().x,
+            0.0f,
+            ctx.ReadValue<Vector2>().y);
+        transform.forward = _moveDirection;
     }
 
     private void OnStopMove(InputAction.CallbackContext ctx)
     {
-        _moveDirection = Vector2.zero;
+        _moveDirection = Vector3.zero;
     }
 
-    private void Move()
+    private void MovePlayer()
     {
         if (!IsOwner) return;
-        transform.position += _moveDirection * _moveSpeed * Time.deltaTime;
+        _rigidbody.linearVelocity = _moveDirection * _moveSpeed;
+    }
+    
+    private void CacheComponents()
+    {
+        _rigidbody = GetComponent<Rigidbody>();
     }
 }
