@@ -1,9 +1,10 @@
+using System;
 using Unity.Netcode;
 using UnityEngine;
-using UnityEngine.Rendering.VirtualTexturing;
 
 public class PlayerStats : NetworkBehaviour
 {
+    public event Action OnDied;
     public NetworkVariable<int> Score = new(0);
     public NetworkVariable<int> Health = new(200);
     
@@ -50,6 +51,9 @@ public class PlayerStats : NetworkBehaviour
         if (!IsServer) return;
         Health.Value -= damage;
         Debug.Log($"체력 감소되어 {Health.Value}");
+
+        if (Health.Value > 0) return;
+        OnDied?.Invoke();
     }
 
     private void CacheComponents()

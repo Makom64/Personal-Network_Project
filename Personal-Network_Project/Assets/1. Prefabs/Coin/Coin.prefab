@@ -111,7 +111,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Coin
   ShowTopMostFoldoutHeaderGroup: 1
-  _lifeTime: 5
+  _lifeTime: 10
   _rotateAngle: 30
 --- !u!64 &8225643303652062558
 MeshCollider:
