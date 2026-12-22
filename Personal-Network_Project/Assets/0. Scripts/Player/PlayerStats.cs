@@ -9,10 +9,12 @@ public class PlayerStats : NetworkBehaviour
     public NetworkVariable<int> Health = new(200);
     
     private PlayerScoreBoard _scoreboard;
+    private int _defaultHealth;
 
     private void Awake()
     {
         CacheComponents();
+        _defaultHealth = Health.Value;
     }
 
     public override void OnNetworkSpawn()
@@ -54,6 +56,11 @@ public class PlayerStats : NetworkBehaviour
 
         if (Health.Value > 0) return;
         OnDied?.Invoke();
+    }
+
+    public void ResetHealth()
+    {
+        Health.Value = _defaultHealth;
     }
 
     private void CacheComponents()

@@ -75,6 +75,7 @@ public class PlayerSpawner : NetworkBehaviour
         Transform point = _spawnPoints[slot];
         NetworkObject player = Instantiate(_playerPrefab, point.position, point.rotation);
         player.SpawnAsPlayerObject(clientId, false);
+        player.GetComponent<PlayerRespawn>().SetSpawnPosition(point.position);
     }
 
     private int FindEmptySlot()
