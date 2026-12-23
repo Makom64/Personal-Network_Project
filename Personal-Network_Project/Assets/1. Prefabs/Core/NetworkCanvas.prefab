@@ -2876,6 +2876,7 @@ GameObject:
   - component: {fileID: 9003577123654275418}
   - component: {fileID: 8584667878741950369}
   - component: {fileID: 2775898333639317656}
+  - component: {fileID: 3253146690242436129}
   m_Layer: 5
   m_Name: NetworkCanvas
   m_TagString: Untagged
@@ -2966,6 +2967,37 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &3253146690242436129
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7826952191666011272}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ed61b43515c7b54f83408a1e37cd07a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SessionUI
+  _maxPlayerCount: 4
+  _listSize: 4
+  _roomNameInput: {fileID: 521509397057545017}
+  _joinCodeInput: {fileID: 8267685836337463026}
+  _createRoomButton: {fileID: 9164999878590384582}
+  _refreshRoomButton: {fileID: 4383234750010427380}
+  _joinButton: {fileID: 6698412557524851558}
+  _sessionButtons:
+  - {fileID: 6319204240377575630}
+  - {fileID: 5689125530784225653}
+  - {fileID: 8676375784270399911}
+  - {fileID: 1547545911242894261}
+  _sessionButtonTexts:
+  - {fileID: 1361603602261151037}
+  - {fileID: 1937045535740595262}
+  - {fileID: 2239399411059948241}
+  - {fileID: 4196791683502353085}
+  _sessionPanelImage: {fileID: 2280356423794169047}
+  _roomCodeText: {fileID: 7714494289795949732}
 --- !u!1 &7861817822136879738
 GameObject:
   m_ObjectHideFlags: 0
