@@ -286,7 +286,7 @@ public class SessionUI : MonoBehaviour
         options.Name = roomName;
         options.MaxPlayers =  _maxPlayerCount;
         
-        IHostSession session = await MultiplayerService.Instance.CreateSessionAsync(options);
+        IHostSession session = await MultiplayerService.Instance.CreateSessionAsync(options.WithRelayNetwork());
         return session;
     }
 
