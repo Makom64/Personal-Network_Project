@@ -2997,7 +2997,7 @@ MonoBehaviour:
   - {fileID: 2239399411059948241}
   - {fileID: 4196791683502353085}
   _sessionPanelImage: {fileID: 2280356423794169047}
-  _roomCodeText: {fileID: 7714494289795949732}
+  _roomCodeText: {fileID: 4375469482413176166}
 --- !u!1 &7861817822136879738
 GameObject:
   m_ObjectHideFlags: 0

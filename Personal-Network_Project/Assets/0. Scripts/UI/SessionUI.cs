@@ -95,17 +95,17 @@ public class SessionUI : MonoBehaviour
         }
         catch (ServicesInitializationException e) // 유니티 서비스
         {
-            Debug.LogError($"SessionStartUI: 서비스 초기화 실패 - {e.Message}");
+            Debug.LogError($"SessionUI: 서비스 초기화 실패 - {e.Message}");
             SetButtonsInteractable(true);
         }
         catch (SessionException e) // 세션
         {
-            Debug.LogError($"SessionStartUI: 방 만들기 실패 {e.Error} - {e.Message}");
+            Debug.LogError($"SessionUI: 방 만들기 실패 {e.Error} - {e.Message}");
             SetButtonsInteractable(true);
         }
         catch (RequestFailedException e) // 응답
         {
-            Debug.LogError($"SessionStartUI: 로그인 실패 - {e.Message}");
+            Debug.LogError($"SessionUI: 로그인 실패 - {e.Message}");
             SetButtonsInteractable(true);
         }
     }
@@ -115,9 +115,34 @@ public class SessionUI : MonoBehaviour
         
     }
 
-    private void OnJoinButtonClicked()
+    private async void OnJoinButtonClicked()
     {
+        if (!TryReadRoomCode(out string roomCode)) return;
         
+        SetButtonsInteractable(false);
+
+        try
+        {
+            await SignInAsync();
+            _session = await MultiplayerService.Instance.JoinSessionByCodeAsync(roomCode);
+            ShowRoomCode();
+            HideSessionPanel();
+        }
+        catch (ServicesInitializationException e)
+        {
+            Debug.LogError($"SessionUI: 서비스 초기화 실패 - {e.Message}");
+            SetButtonsInteractable(true);
+        }
+        catch (SessionException e)
+        {
+            Debug.LogError($"SessionUI: 방 참여 실패 {e.Error} - {e.Message}");
+            SetButtonsInteractable(true);
+        }
+        catch (RequestFailedException e)
+        {
+            Debug.LogError($"SessionUI: 로그인 실패 - {e.Message}");
+            SetButtonsInteractable(true);
+        }
     }
     
     // 메서드 --------------------------------------------------------------------------------------------------------------------------------
@@ -160,6 +185,15 @@ public class SessionUI : MonoBehaviour
         if (!string.IsNullOrEmpty(roomName)) return true;
         
         Debug.Log($"SessionUI : 방 이름을 입력하세요.");
+        return false;
+    }
+
+    private bool TryReadRoomCode(out string roomCode)
+    {
+        roomCode = _joinCodeInput.text.Trim();
+        if (!string.IsNullOrEmpty(roomCode)) return true;
+        
+        Debug.Log($"SessionUI : 방 코드를 입력하세요.");
         return false;
     }
 
