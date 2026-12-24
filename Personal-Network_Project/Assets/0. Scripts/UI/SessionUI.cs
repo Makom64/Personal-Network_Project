@@ -25,7 +25,9 @@ public class SessionUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI[] _sessionButtonTexts;
     
     [SerializeField] private Image _sessionPanelImage;
-    [SerializeField] private TextMeshProUGUI _roomCodeText;
+    // [SerializeField] private TextMeshProUGUI _roomCodeText;
+    
+    [SerializeField] private RoomPanel _roomPanel;
 
     private ISession _session;
     
@@ -93,7 +95,7 @@ public class SessionUI : MonoBehaviour
             await SignInAsync();
             _session = await CreateSessionAsync(roomName);
             HideSessionPanel();
-            ShowRoomCode();
+            ShowRoomPanel();
         }
         catch (ServicesInitializationException e) // 유니티 서비스
         {
@@ -150,7 +152,7 @@ public class SessionUI : MonoBehaviour
         {
             await SignInAsync();
             _session = await MultiplayerService.Instance.JoinSessionByCodeAsync(roomCode);
-            ShowRoomCode();
+            ShowRoomPanel();
             HideSessionPanel();
         }
         catch (ServicesInitializationException e)
@@ -181,6 +183,8 @@ public class SessionUI : MonoBehaviour
     {
         QuerySessionsOptions options = new();
         options.Count = _listSize;
+        FilterOption filter = new(FilterField.IsLocked, "false", FilterOperation.Equal);
+        options.FilterOptions.Add(filter);
 
         QuerySessionsResults results = await MultiplayerService.Instance.QuerySessionsAsync(options);
         
@@ -239,7 +243,7 @@ public class SessionUI : MonoBehaviour
         try
         {
             _session = await MultiplayerService.Instance.JoinSessionByIdAsync(sessionId);
-            ShowRoomCode();
+            ShowRoomPanel();
             HideSessionPanel();
         }
         catch (SessionException e)
@@ -302,11 +306,13 @@ public class SessionUI : MonoBehaviour
 
     private void HideSessionPanel()
     {
+        SetButtonsInteractable(true);
         _sessionPanelImage.gameObject.SetActive(false);
     }
 
-    private void ShowRoomCode()
+    private void ShowRoomPanel()
     {
-        _joinCodeInput.text = $"Room Code : {_session.Code}";
+        // _joinCodeInput.text = $"Room Code : {_session.Code}";
+        _roomPanel.Open(_session);
     }
 }
