@@ -21,6 +21,7 @@ public class RoomPanel : MonoBehaviour
     [SerializeField] private TextMeshProUGUI _roomNameText;
     [SerializeField] private TMP_InputField _roomCodeText;
     [SerializeField] private Button _startButton;
+    [SerializeField] private Button _leaveButton;
 
     [Header("Player List")] [SerializeField]
     private GameObject[] _playerRows;
@@ -32,6 +33,8 @@ public class RoomPanel : MonoBehaviour
     private ISession _session;
     private bool _isSaving;
     private bool _isStarting;
+
+    public event Action OnLeft;
 
     private void OnEnable()
     {
@@ -51,6 +54,7 @@ public class RoomPanel : MonoBehaviour
     private void BindButtonEvents()
     {
         _startButton.onClick.AddListener(OnStartButtonClicked);
+        _leaveButton.onClick.AddListener(OnLeaveButtonClicked);
         foreach (Button btn in _readyButtons)
         {
             btn.onClick.AddListener(OnReadyButtonClicked);
@@ -60,6 +64,7 @@ public class RoomPanel : MonoBehaviour
     private void UnbindButtonEvents()
     {
         _startButton.onClick.RemoveListener(OnStartButtonClicked);
+        _leaveButton.onClick.RemoveListener(OnLeaveButtonClicked);
         foreach (Button btn in _readyButtons)
         {
             btn.onClick.RemoveListener(OnReadyButtonClicked);
@@ -80,6 +85,7 @@ public class RoomPanel : MonoBehaviour
     {
         if (_session.State != SessionState.Connected)
         {
+            CloseRoom();
             return;
         }
         
@@ -103,6 +109,31 @@ public class RoomPanel : MonoBehaviour
             _isStarting = false;
             if(_session != null) ShowRoom();
         }
+    }
+
+    private async void OnLeaveButtonClicked()
+    {
+        try
+        {
+            await LeaveSessionAsync();
+            
+            CloseRoom();
+        }
+        catch (SessionException e)
+        {
+            Debug.Log($"RoomPanel : 방 나가기 실패 - {e.Error} / {e.Message}");
+        }
+    }
+
+    private async Task LeaveSessionAsync()
+    {
+        if (_session.IsHost)
+        {
+            _session.AsHost().DeleteAsync();
+            return;
+        }
+        
+        await _session.LeaveAsync();
     }
 
     private async Task LockSessionAsync()
@@ -174,6 +205,16 @@ public class RoomPanel : MonoBehaviour
     {
         _startButton.gameObject.SetActive(_session.IsHost);
         _startButton.interactable = CanStartGame();
+    }
+
+    private void CloseRoom()
+    {
+        if (_session == null) return;
+        
+        UnbindSessionEvents();
+        _session = null;
+        _roomPanel.SetActive(false);
+        OnLeft?.Invoke();
     }
 
     private void SetPlayerRow(int index, IReadOnlyPlayer player)

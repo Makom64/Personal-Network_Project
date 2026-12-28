@@ -40,6 +40,7 @@ public class SessionUI : MonoBehaviour
     private void OnEnable()
     {
         BindButtonEvents();
+        BindRoomPanelEvents();
     }
 
     private void Start()
@@ -50,6 +51,7 @@ public class SessionUI : MonoBehaviour
     private void OnDisable()
     {
         UnbindButtonEvents();
+        UnbindRoomPanelEvents();
     }
 
     private void OnDestroy()
@@ -71,6 +73,16 @@ public class SessionUI : MonoBehaviour
         _createRoomButton.onClick.RemoveListener(OnCreateRoomButtonClicked);
         _refreshRoomButton.onClick.RemoveListener(OnRefreshRoomButtonClicked);
         _joinButton.onClick.RemoveListener(OnJoinButtonClicked);
+    }
+
+    private void BindRoomPanelEvents()
+    {
+        _roomPanel.OnLeft += HandleRoomLeft;
+    }
+
+    private void UnbindRoomPanelEvents()
+    {
+        _roomPanel.OnLeft -= HandleRoomLeft;
     }
 
     private void BindNetworkEvents()
@@ -314,5 +326,11 @@ public class SessionUI : MonoBehaviour
     {
         // _joinCodeInput.text = $"Room Code : {_session.Code}";
         _roomPanel.Open(_session);
+    }
+
+    private void HandleRoomLeft()
+    {
+        _session = null;
+        _sessionPanelImage.gameObject.SetActive(true);
     }
 }
