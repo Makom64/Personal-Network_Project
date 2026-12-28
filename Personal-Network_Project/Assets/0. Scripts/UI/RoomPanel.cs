@@ -37,8 +37,6 @@ public class RoomPanel : MonoBehaviour
     private bool _isSaving;
     private bool _isStarting;
 
-    private string MyName => FirebaseAuth.DefaultInstance.CurrentUser.DisplayName;
-
     public event Action OnLeft;
 
     private void OnEnable()
@@ -225,7 +223,7 @@ public class RoomPanel : MonoBehaviour
     private void SetPlayerRow(int index, IReadOnlyPlayer player)
     {
         string host = player.Id == _session.Host ? "(Host)" : "";
-        _playerIdText[index].text = $"{GetPlayerName(player)} - {host}";
+        _playerIdText[index].text = $"{ResolvePlayerName(player)} - {host}";
         _readyTexts[index].text = IsReady(player) ? "Ready" : "NotReady";
         
         bool isMine = player.Id == _session.CurrentPlayer.Id;
@@ -264,7 +262,7 @@ public class RoomPanel : MonoBehaviour
 
         try
         {
-            PlayerProperty property = new(MyName, VisibilityPropertyOptions.Member);
+            PlayerProperty property = new(ResoleMyName(), VisibilityPropertyOptions.Member);
             _session.CurrentPlayer.SetProperty(_nameKey, property);
             await _session.SaveCurrentPlayerDataAsync();
             Debug.Log($"RoomPanel : 이름 저장 - {property.Value}");
@@ -278,9 +276,20 @@ public class RoomPanel : MonoBehaviour
         if(_session != null) ShowRoom();
     }
 
-    private string GetPlayerName(IReadOnlyPlayer player)
+    private string ResoleMyName()
     {
-        player.Properties.TryGetValue(_nameKey, out PlayerProperty property);
-        return property.Value;
+        FirebaseUser user = FirebaseAuth.DefaultInstance.CurrentUser;
+        return user == null ? "" : user.DisplayName;
+    }
+
+    private string ResolvePlayerName(IReadOnlyPlayer player)
+    {
+        string shortId = player.Id.Substring(0, _idLength);
+        if (!player.Properties.TryGetValue(_nameKey, out PlayerProperty property))
+        {
+            return shortId;
+        }
+        
+        return string.IsNullOrEmpty(property.Value) ? shortId : property.Value;
     }
 }
