@@ -6,9 +6,12 @@ using TMPro;
 using Unity.Netcode;
 using Unity.Services.Multiplayer;
 using UnityEngine.UI;
+using Firebase.Auth;
 
 public class RoomPanel : MonoBehaviour
 {
+    [SerializeField] private string _nameKey = "name";
+    
     [SerializeField] private string _readyKey = "ready";
     [SerializeField] private string _readyTrue = "true";
     [SerializeField] private string _readyFalse = "false";
@@ -33,6 +36,8 @@ public class RoomPanel : MonoBehaviour
     private ISession _session;
     private bool _isSaving;
     private bool _isStarting;
+
+    private string MyName => FirebaseAuth.DefaultInstance.CurrentUser.DisplayName;
 
     public event Action OnLeft;
 
@@ -175,7 +180,7 @@ public class RoomPanel : MonoBehaviour
         _roomPanel.SetActive(true);
         BindSessionEvents();
         ShowRoom();
-        
+        SaveMyName();
     }
 
     private void ShowRoom()
@@ -220,7 +225,7 @@ public class RoomPanel : MonoBehaviour
     private void SetPlayerRow(int index, IReadOnlyPlayer player)
     {
         string host = player.Id == _session.Host ? "(Host)" : "";
-        _playerIdText[index].text = $"{player.Id.Substring(0, _idLength)}{host}";
+        _playerIdText[index].text = $"{GetPlayerName(player)} - {host}";
         _readyTexts[index].text = IsReady(player) ? "Ready" : "NotReady";
         
         bool isMine = player.Id == _session.CurrentPlayer.Id;
@@ -250,5 +255,32 @@ public class RoomPanel : MonoBehaviour
         }
 
         return true;
+    }
+
+    private async void SaveMyName()
+    {
+        _isSaving = true;
+        ShowRoom();
+
+        try
+        {
+            PlayerProperty property = new(MyName, VisibilityPropertyOptions.Member);
+            _session.CurrentPlayer.SetProperty(_nameKey, property);
+            await _session.SaveCurrentPlayerDataAsync();
+            Debug.Log($"RoomPanel : 이름 저장 - {property.Value}");
+        }
+        catch (SessionException e)
+        {
+            Debug.LogError($"RoomPanel : 이름 저장 실패 - {e.Error} / {e.Message}");
+        }
+        
+        _isSaving = false;
+        if(_session != null) ShowRoom();
+    }
+
+    private string GetPlayerName(IReadOnlyPlayer player)
+    {
+        player.Properties.TryGetValue(_nameKey, out PlayerProperty property);
+        return property.Value;
     }
 }

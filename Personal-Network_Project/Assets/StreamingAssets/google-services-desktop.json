@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1094631378668",
+    "project_id": "personal-networkproject",
+    "storage_bucket": "personal-networkproject.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1094631378668:android:c7a4892468d9fd42069fc9",
+        "android_client_info": {
+          "package_name": "com.makomgames.personalnetworkprojects"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC7k0tmqd9VeTxzUGFAFGGkHbDfYbggApg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
