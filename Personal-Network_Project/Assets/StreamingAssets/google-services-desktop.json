@@ -1,6 +1,7 @@
 {
   "project_info": {
     "project_number": "1094631378668",
+    "firebase_url": "https://personal-networkproject-default-rtdb.asia-southeast1.firebasedatabase.app",
     "project_id": "personal-networkproject",
     "storage_bucket": "personal-networkproject.firebasestorage.app"
   },
