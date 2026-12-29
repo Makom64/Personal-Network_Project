@@ -728,6 +728,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ResultUI
   _resultText: {fileID: 555073761}
   _recordSaver: {fileID: 1039366708}
+  _confirmButton: {fileID: 857410954}
+  _comfirmText: {fileID: 2037564845}
+  _lobbySceneName: SCN-00_Lobby
 --- !u!4 &1060421813
 Transform:
   m_ObjectHideFlags: 0
