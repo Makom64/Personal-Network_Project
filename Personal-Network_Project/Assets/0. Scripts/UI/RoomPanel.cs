@@ -81,6 +81,7 @@ public class RoomPanel : MonoBehaviour
 
     private void UnbindSessionEvents()
     {
+        if (_session == null) return;
         _session.Changed -= HandleSessionChanged;
     }
 
@@ -132,7 +133,7 @@ public class RoomPanel : MonoBehaviour
     {
         if (_session.IsHost)
         {
-            _session.AsHost().DeleteAsync();
+            await _session.AsHost().DeleteAsync();
             return;
         }
         
@@ -145,6 +146,17 @@ public class RoomPanel : MonoBehaviour
         host.IsLocked = true;
         await host.SavePropertiesAsync();
         Debug.Log("RoomPanel : 방 잠궈버리기~~~~");
+    }
+
+    private async Task UnlockSessionAsync()
+    {
+        if (_session == null || !_session.IsHost || !_session.IsLocked) return;
+
+        IHostSession host = _session.AsHost();
+        host.IsLocked = false;
+        await host.SavePropertiesAsync();
+        Debug.Log("RoomPanel : 방 잠금 해제");
+
     }
 
     private async void OnReadyButtonClicked()
@@ -238,7 +250,7 @@ public class RoomPanel : MonoBehaviour
 
     private bool CanStartGame()
     {
-        if (!_session.IsHost || _isStarting) return false;
+        if (!_session.IsHost || _isStarting || _isSaving) return false;
         return AreAllPlayersReady();
     }
     
@@ -262,10 +274,13 @@ public class RoomPanel : MonoBehaviour
 
         try
         {
-            PlayerProperty property = new(ResoleMyName(), VisibilityPropertyOptions.Member);
-            _session.CurrentPlayer.SetProperty(_nameKey, property);
+            PlayerProperty nameProperty = new(ResoleMyName(), VisibilityPropertyOptions.Member);
+            PlayerProperty readyProperty = new(_readyFalse, VisibilityPropertyOptions.Member);
+            _session.CurrentPlayer.SetProperty(_nameKey, nameProperty);
+            _session.CurrentPlayer.SetProperty(_readyKey, readyProperty);
             await _session.SaveCurrentPlayerDataAsync();
-            Debug.Log($"RoomPanel : 이름 저장 - {property.Value}");
+            Debug.Log($"RoomPanel : 이름 저장 - {nameProperty.Value}");
+            await UnlockSessionAsync();
         }
         catch (SessionException e)
         {

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
@@ -46,6 +47,7 @@ public class SessionUI : MonoBehaviour
     private void Start()
     {
         BindNetworkEvents();
+        RestoreRoom();
     }
 
     private void OnDisable()
@@ -332,5 +334,16 @@ public class SessionUI : MonoBehaviour
     {
         _session = null;
         _sessionPanelImage.gameObject.SetActive(true);
+    }
+
+    private void RestoreRoom()
+    {
+        if (!NetworkManager.Singleton.IsListening) return;
+        
+        _session = MultiplayerService.Instance.Sessions.Values.FirstOrDefault();
+        if(_session == null) return;
+        
+        HideSessionPanel();
+        ShowRoomPanel();
     }
 }
