@@ -11,7 +11,7 @@ public class RecordSaver : MonoBehaviour
     [SerializeField] private string _userPath = "users";
     [SerializeField] private TextMeshProUGUI _recordText;
 
-    private async void Save(MatchResult result)
+    public async void Save(MatchResult result)
     {
         FirebaseUser user = FirebaseAuth.DefaultInstance.CurrentUser;
         
@@ -26,11 +26,11 @@ public class RecordSaver : MonoBehaviour
         }
         catch (DatabaseException e)
         {
-            Debug.LogError($"RecordSaver : 전적 저장 실패 - {e.InnerException?.Message}");
+            Debug.LogError($"RecordSaver : 전적 저장 실패 - {e.InnerException?.Message ?? e.Message}");
         }
         catch (FirebaseException e)
         {
-            
+            Debug.LogError($"'RecordSaver : 전적 저장 실패 - {e.Message}");
         }
     }
 

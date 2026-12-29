@@ -5,6 +5,7 @@ using Unity.Netcode;
 public class ResultUI : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI _resultText;
+    [SerializeField] private RecordSaver _recordSaver;
 
     private void Start()
     {
@@ -42,5 +43,6 @@ public class ResultUI : MonoBehaviour
     {
         MatchResult result = ResolveResult();
         ShowResult(result);
+        _recordSaver.Save(result);
     }
 }
