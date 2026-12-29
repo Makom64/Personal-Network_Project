@@ -17,8 +17,8 @@ public class RecordSaver : MonoBehaviour
         
         try
         {
-            PlayerRecord record = new PlayerRecord();
-            record.AddResult(user.UserId, result);
+            PlayerRecord record = await LoadRecordAsync(user.UserId);
+            record.AddResult(user.DisplayName, result);
             await SaveRecordAsync(user.UserId, record);
             ShowRecord(record);
             
@@ -32,6 +32,13 @@ public class RecordSaver : MonoBehaviour
         {
             Debug.LogError($"'RecordSaver : 전적 저장 실패 - {e.Message}");
         }
+    }
+
+    private async Task<PlayerRecord> LoadRecordAsync(string userId)
+    {
+        DataSnapshot snapShot = await GetUserReference(userId).GetValueAsync();
+        if(!snapShot.Exists) return new PlayerRecord();
+        return JsonUtility.FromJson<PlayerRecord>(snapShot.GetRawJsonValue());
     }
 
     private async Task SaveRecordAsync(string userId, PlayerRecord record)
