@@ -724,7 +724,7 @@ MonoBehaviour:
   _resultSceneName: SCN-02_Result
   _gameSceneName: SCN-01_Game
   _timerText: {fileID: 444612547}
-  _roundSeconds: 70
+  _roundSeconds: 20
 --- !u!1 &1019692685
 GameObject:
   m_ObjectHideFlags: 0

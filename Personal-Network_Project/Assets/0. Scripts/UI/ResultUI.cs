@@ -5,14 +5,42 @@ using Unity.Netcode;
 public class ResultUI : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI _resultText;
+
+    private void Start()
+    {
+        InitResult();
+    }
     
+    private MatchResult ResolveResult()
+    {
+        int myScore = ResolveMyScore();
+        MatchResult result = MatchResult.Win;
 
-    private void Start() => ShowMyScore();
+        foreach (NetworkObject player in NetworkManager.Singleton.SpawnManager.PlayerObjects)
+        {
+            if (player.IsOwner) continue;
+            
+            int score = player.GetComponent<PlayerStats>().Score.Value;
+            if (score > myScore) return MatchResult.Lose;
+            if (score == myScore) result = MatchResult.Draw;
+        }
+        return result;
+    }
 
-    private void ShowMyScore()
+    private int ResolveMyScore()
     {
         NetworkObject player = NetworkManager.Singleton.LocalClient.PlayerObject;
-        PlayerStats playerStats = player.GetComponent<PlayerStats>();
-        _resultText.text = $"'My Score : {playerStats.Score.Value}";
+        return player.GetComponent<PlayerStats>().Score.Value;
+    }
+
+    private void ShowResult(MatchResult result)
+    {
+        _resultText.text = $"{result} - My Score : {ResolveMyScore()}";
+    }
+
+    private void InitResult()
+    {
+        MatchResult result = ResolveResult();
+        ShowResult(result);
     }
 }
